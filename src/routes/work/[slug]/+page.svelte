@@ -1,6 +1,8 @@
 <script lang="ts">
 	import StackSlider from '$lib/components/StackSlider.svelte';
 	import WorkLogo from '$lib/components/WorkLogo.svelte';
+	import C4Diagram from '$lib/components/C4Diagram.svelte';
+	import { diagrams } from '$lib/data/c4';
 	import { groups, work } from '$lib/data/work';
 	import type { PageData } from './$types';
 
@@ -10,6 +12,7 @@
 	$: groupLabel = groups.find((g) => g.id === item.group)?.label;
 	$: index = work.findIndex((w) => w.slug === item.slug);
 	$: next = work[(index + 1) % work.length];
+	$: diagram = diagrams[item.slug];
 </script>
 
 <svelte:head>
@@ -85,6 +88,15 @@
 			</div>
 		{/if}
 	</div>
+
+	{#if diagram}
+		<section aria-labelledby="c4-heading">
+			<h2 id="c4-heading" class="label-caps">How it fits together</h2>
+			<div class="mt-3.5">
+				{#key item.slug}<C4Diagram {diagram} />{/key}
+			</div>
+		</section>
+	{/if}
 
 	{#if item.stack.length}
 		<section aria-labelledby="stack-heading">
